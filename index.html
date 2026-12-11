@@ -252,7 +252,7 @@ function confetti(n){for(var i=0;i<(n||70);i++){var c=document.createElement('i'
 
 /* 1 intro */
 function intro(){var d=show(bg('p32')+hd(LG,'круг первый')+
-'<div class="z rv" data-step="0.9" style="margin-top:auto"><h1>Привет,<br>подружка</h1><div class="it" style="font-size:26px;margin-top:6px">давай знакомиться</div><p style="margin-top:22px">Я Илида.</p><p>Собираю двенадцать девушек,</p><p>чтобы проводить этот год вместе.</p><div class="foot" style="margin-top:30px"><span class="lnk" style="cursor:default">двенадцать дней за десять секунд</span><button class="btn" id="go">покажи <span>→</span></button></div></div>');
+'<div class="z rv" data-step="0.9" style="margin-top:auto"><h1>Привет,<br>подружка</h1><div class="it" style="font-size:26px;margin-top:6px">давай знакомиться</div><p style="margin-top:22px">Я Илида.</p><p>Собираю двенадцать девушек,</p><p>чтобы проводить этот год вместе.</p><p style="font-size:14px;font-style:italic;opacity:.85;margin-top:14px">Вход свободный. Донат в конце, 1 января: сумму решаешь сама</p><div class="foot" style="margin-top:30px"><span class="lnk" style="cursor:default">двенадцать дней за десять секунд</span><button class="btn" id="go">покажи <span>→</span></button></div></div>');
  $('#go',d).onclick=demo}
 var TR=[[21,'p33','созвон'],[22,'p19','конверт'],[23,'p15','голосовое'],[24,'p27','сжигаем'],[25,'p29','болтаем'],[26,'p23','кринжуем'],[27,'p20','выдыхаем'],[28,'p30','добро'],[29,'p13','свидания'],[30,'p26','спасибо'],[31,'p32','тост'],[1,'p22','последнее']];
 function demo(){U.demo=0;at('demo');TR.forEach(function(t){new Image().src='./img/'+t[1]+'.jpg'});
@@ -268,7 +268,7 @@ function ask(){at('ask');var d=show(bg('p33')+hd(LG,'круг первый')+'<d
 
 /* 2 anketa */
 var Q=[{k:'name',q:'Как тебя зовут?',s:'так я буду к тебе обращаться',t:'text',ph:'твоё имя'},
-{k:'tg',q:'Куда тебе писать?',s:'ник в Telegram',t:'text',ph:'@ник',n:'Сюда пришлю письмо накануне и ссылку на созвон.'},
+{k:'tg',q:'Куда тебе писать?',s:'ник в Telegram',t:'text',ph:'@ник',re:/^@?[A-Za-z][A-Za-z0-9_]{4,31}$/,n:'Латиницей, как в профиле Telegram: «Настройки → Имя пользователя». Сюда пришлю письмо и ссылку на созвон.'},
 {k:'city',q:'Откуда ты?',s:'твой город',t:'text',ph:'город',n:'Встречаемся в 21:00 по Москве. Прикинь, сколько это у тебя.'},
 {k:'job',q:'Чем ты занята днём?',s:'выбери одно',t:'chips',o:['работаю в найме','фриланс','своё дело','учусь','в декрете','веду дом','другое'],other:1},
 {k:'fr',q:'Со сколькими подругами ты виделась вживую за последний месяц?',s:'это останется между нами',t:'chips',o:['ни с одной','с одной-двумя','с тремя и больше'],sm:1},
@@ -284,7 +284,7 @@ function anketa(i){at('anketa',i);var q=Q[i],body='';
  '<div class="rv" data-step="0.18" style="margin-top:14vh"><h1 style="font-size:'+(q.sm?26:36)+'px;'+(q.sm?'text-transform:none;letter-spacing:-.01em;line-height:1.2':'')+'">'+q.q+'</h1><div class="it" style="margin-top:8px">'+q.s+'</div><div style="margin-top:26px">'+body+'</div>'+(q.n?'<p style="font-style:italic;font-size:14px;opacity:.75;margin-top:10px">'+q.n+'</p>':'')+'</div>'+
  '<div class="foot"><button class="lnk" id="bk">'+(i?'назад':'')+'</button><button class="btn" id="nx" disabled>'+(i===Q.length-1?'отправить':'дальше')+' <span>→</span></button></div>');
  var nx=$('#nx',d),f=$('#f',d);function ok(v){nx.disabled=!v}
- if(f){f.oninput=function(){U[q.k]=f.value.trim();ok(U[q.k])};ok(U[q.k]);setTimeout(function(){f.focus()},600);f.onkeydown=function(e){if(e.key==='Enter'&&q.t==='text'&&!nx.disabled)nx.click()}}
+ if(f){var good=function(){var v=f.value.trim();if(q.re){v=v.replace(/^https?:\/\/t\.me\//,'');if(!q.re.test(v))return '';if(v.charAt(0)!=='@')v='@'+v}return v};f.oninput=function(){U[q.k]=good();ok(U[q.k])};ok(U[q.k]);setTimeout(function(){f.focus()},600);f.onkeydown=function(e){if(e.key==='Enter'&&q.t==='text'&&!nx.disabled)nx.click()}}
  $$('.chip',d).forEach(function(c){c.onclick=function(){if(q.multi){c.classList.toggle('on');var o2=$('#oth',d),sel=$$('.chip.on',d).map(function(x){return x.textContent});if(o2)o2.style.display=sel.indexOf('другое')>-1?'block':'none';U[q.k]=sel.join(', ');ok(sel.length);return}$$('.chip',d).forEach(function(x){x.classList.remove('on')});c.classList.add('on');var ot=$('#oth',d);if(ot&&c.textContent==='другое'){ot.style.display='block';ot.focus();U[q.k]=ot.value.trim();ok(U[q.k]);ot.oninput=function(){U[q.k]=ot.value.trim();ok(U[q.k])}}else{if(ot)ot.style.display='none';U[q.k]=c.textContent;ok(1)}}});if(q.t==='chips')ok(U[q.k]);
  $$('.chk',d).forEach(function(c){c.onclick=function(){c.classList.toggle('on');ok($$('.chk.on',d).length===3)}});
  $('#bk',d).onclick=function(){if(i)anketa(i-1)};nx.onclick=function(){i<Q.length-1?anketa(i+1):send()}}
@@ -294,15 +294,14 @@ function send(){at('send');var d=show('<div style="margin:auto;text-align:center
  var p={name:U.name,tg:U.tg,city:U.city,job:U.job,fr:U.fr,why:U.why,att:U.att,ref:document.referrer||''};
  if(!API){setTimeout(function(){done(0)},700);return}
  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
- fetch(API,{method:'POST',body:JSON.stringify(p),signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(!j||!j.ok)throw 0;done(+j.place||0)}).catch(function(){clearTimeout(tm);fail()})}
+ fetch(API,{method:'POST',body:JSON.stringify(p),signal:ctl?ctl.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(!j||!j.ok)throw 0;U.code=j.code||'';U.bot=j.bot||'';done(+j.place||0)}).catch(function(){clearTimeout(tm);fail()})}
 function fail(){var d=show('<div class="rv" style="margin:auto 0"><h1 style="font-size:32px">Не отправилось</h1><div class="it">похоже, пропал интернет</div><p style="margin-top:18px">Твои ответы на месте, заново писать не нужно</p><div class="foot" style="margin-top:26px"><span></span><button class="btn" id="go">ещё раз <span>→</span></button></div></div>');$('#go',d).onclick=send}
 function done(place){U.place=place;U.sent=1;at('result');result()}
-function result(){var p=U.place,nm=(U.name||'подружка').replace(/</g,'&lt;'),h,s,t;
- if(p>12){h='Ты в листе<br>ожидания';s='мест в этом круге уже нет';t='<p>'+nm+', ты первая, кому я напишу, когда откроется следующий круг.</p>'}
- else if(p>0){h='Ты в<br>круге';s='добро пожаловать, '+nm;t='<p>Первый созвон 21 декабря в 20:00 по Москве. За сутки пришлю тебе письмо и напомню.</p><p style="margin-top:8px">1 января у тебя будут контакты всех одиннадцати девушек.</p>'}
+function result(){var p=U.place,nm=(U.name||'подружка').replace(/</g,'&lt;'),h,s,t,bot=U.bot&&U.code?'https://t.me/'+U.bot+'?start='+U.code:'';
+ if(p>12){h='Ты в листе<br>ожидания';s='мест в этом круге уже нет';t='<p>'+nm+', ты первая, кому я напишу, когда откроется следующий круг.</p>'+(bot?'<p style="margin-top:8px">Открой бота и нажми «Старт», чтобы я могла тебе написать.</p>':'')}
+ else if(p>0){h='Ты в<br>круге';s='добро пожаловать, '+nm;t=bot?'<p><b>Остался один шаг.</b> Открой бота и нажми «Старт»: туда придут письмо и ссылка на созвон.</p><p style="margin-top:8px">Первый созвон 21 декабря в 20:00 по Москве.</p>':'<p>Первый созвон 21 декабря в 20:00 по Москве. За сутки пришлю тебе письмо и напомню.</p><p style="margin-top:8px">1 января у тебя будут контакты всех одиннадцати девушек.</p>'}
  else{h='Анкета<br>у меня';s='спасибо, '+nm;t='<p>Напишу тебе в Telegram в течение дня.</p>'}
- var d=show(bg('p33')+hd(LG,p>12?'лист ожидания':'анкета принята')+'<div class="z rv" data-step="0.7" style="margin-top:8vh"><h1 style="font-size:52px">'+h+'</h1><div class="it" style="font-size:26px">'+s+'</div></div><div class="z rv" style="margin-top:auto"><p>&nbsp;</p>'+t+'<div class="foot" style="margin-top:22px"><span class="lnk" style="cursor:default">Илида</span><span></span></div></div>');
+ var d=show(bg('p33')+hd(LG,p>12?'лист ожидания':'анкета принята')+'<div class="z rv" data-step="0.7" style="margin-top:8vh"><h1 style="font-size:52px">'+h+'</h1><div class="it" style="font-size:26px">'+s+'</div></div><div class="z rv" style="margin-top:auto"><p>&nbsp;</p>'+t+'<div class="foot" style="margin-top:22px"><span class="lnk" style="cursor:default">Илида</span>'+(bot&&p>0?'<a class="btn" id="go" href="'+bot+'" target="_blank" rel="noopener" style="text-decoration:none">открыть бота <span>→</span></a>':'<span></span>')+'</div></div>');
  if(p>0&&p<=12)confetti(90)}
-document.getElementById('sl').innerHTML=LG.replace(/width="84" height="84"/,'width="150" height="150"').replace(/margin:[^"]*/,'margin:0 0 0 -14px');
 (function(){var sv=null;try{sv=JSON.parse(localStorage.getItem('w12a'))}catch(e){}var F={demo:demo,ask:ask,anketa:anketa,send:send,result:result};if(sv&&sv.at&&F[sv.at[0]]){U=sv;if(U.sent)result();else F[sv.at[0]](sv.at[1])}else intro()})();
 </script></body></html>
